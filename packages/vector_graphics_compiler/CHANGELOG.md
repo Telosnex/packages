@@ -1,3 +1,7 @@
+## 1.3.9
+
+* Fixes text with `x` and `y` inside a scale transform being drawn at its unscaled font size.
+
 ## 1.3.8
 
 * Fixes an empty, self-closing `<defs/>` element being reported as unhandled, which threw when `warningsAsErrors` is set.

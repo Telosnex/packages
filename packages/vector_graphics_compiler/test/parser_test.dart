@@ -414,6 +414,24 @@ ${[for (var i = 2; i <= 30; i++) '    <pattern id="lvl$i" width="10" height="10"
     ]);
   });
 
+  test('Text with x and y keeps a scale transform', () {
+    // The pattern shields.io badges use: 110px text, scaled to 11px.
+    final VectorInstructions instructions = parseWithoutOptimizers('''
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="20">
+  <g font-size="110">
+    <text x="225" y="140" transform="scale(.1)">points</text>
+    <text x="10" y="15" transform="translate(5 0)">moved</text>
+  </g>
+</svg>
+''');
+
+    expect(instructions.text.map((TextConfig t) => t.fontSize), <double>[110, 110]);
+    expect(instructions.textPositions, <TextPosition>[
+      TextPosition(x: 225, y: 140, reset: true, transform: AffineMatrix.identity.scaled(.1)),
+      const TextPosition(x: 15, y: 15, reset: true),
+    ]);
+  });
+
   test('text and tspan with coordinate lists throw an UnimplementedError', () {
     for (final attributes in <String>['x="10 20 30" y="40"', 'x="10" y="40, 50"']) {
       expect(
