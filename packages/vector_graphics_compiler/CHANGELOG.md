@@ -1,3 +1,8 @@
+## 1.3.11
+
+* Fixes text with `x` and `y` inside a scale transform being drawn at its unscaled font size.
+* Updates allowed version range of `xml` to include up to 7.4.0.
+
 ## 1.3.10
 
 * Updates allowed version range of `xml` to include up to 7.2.0.

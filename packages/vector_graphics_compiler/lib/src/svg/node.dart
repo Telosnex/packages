@@ -268,9 +268,16 @@ class TextPositionNode extends ParentNode {
         y == null &&
         dx == null &&
         dy == null;
+    // Only a translation can be applied to the position alone. A scale must
+    // also scale the glyphs, so it stays on the text: badges such as
+    // shields.io draw `font-size="110"` text inside `scale(.1)`.
+    final bool isTranslation =
+        computedTransform.a == 1 &&
+        computedTransform.b == 0 &&
+        computedTransform.c == 0 &&
+        computedTransform.d == 1;
     final bool consumeTransform =
-        computedTransform == AffineMatrix.identity ||
-        (computedTransform.encodableInRect && (hasXY || hasDxDy));
+        computedTransform == AffineMatrix.identity || (isTranslation && (hasXY || hasDxDy));
 
     if (hasXY) {
       final Point baseline = consumeTransform
